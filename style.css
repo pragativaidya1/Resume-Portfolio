@@ -1,0 +1,231 @@
+:root {
+    --primary: #0d93a5;       
+    --secondary: #57538f;     
+    --accent: #00b894;        
+    --dark: #2d3436;          
+    --text-body: #636e72;     
+    --bg-body: #f4f7f6;       
+    --bg-card: #ffffff;       
+    --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+    --shadow-md: 0 10px 20px rgba(0,0,0,0.08);
+    --shadow-lg: 0 20px 40px rgba(0,0,0,0.12);
+    --font-heading: "Poppins", sans-serif;
+    --font-body: "Open Sans", sans-serif;
+}
+
+
+body {
+    background-color: var(--bg-body);
+    font-family: var(--font-body);
+    color: var(--text-body);
+    margin: 0;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary);
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--dark);
+    margin-top: 0;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    animation: fadeIn 1s ease-out;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.navbar {
+    background-color: rgba(250, 187, 187, 0.9) !important;
+    backdrop-filter: blur(10px); 
+    box-shadow: var(--shadow-sm);
+    padding: 15px 0;
+    animation: slideDown 0.8s ease-out both;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--primary) !important;
+    font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+    color: var(--dark) !important;
+    font-weight: 600;
+    margin: 0 12px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--primary) !important;
+}
+
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    animation: fadeIn 1.2s ease-out;
+}
+
+section,
+article,
+.about-container,
+main > div:not(.bio) {
+    background: var(--bg-card);
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(255,255,255,0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover,
+article:hover,
+.about-container:hover,
+main > div:not(.bio):hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.bio {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: rgb(209, 228, 245);
+    text-align: center;
+    padding: 60px 40px;
+    border-radius: 20px;
+    margin: 40px auto;
+    max-width: 900px;
+    box-shadow: var(--shadow-lg);
+    animation: fadeIn 1.4s ease-out both;
+}
+
+.bio h2 {
+    color: #ffffff;
+    -webkit-text-fill-color: initial;
+    border-bottom: none;
+}
+
+.bio h2::after {
+    display: none; 
+}
+
+main ul {
+    padding-left: 20px;
+    list-style: none;
+}
+
+main ul li {
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 25px;
+}
+
+main ul li::before {
+    content: "•";
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 1.5em;
+    position: absolute;
+    left: 0;
+    top: -5px;
+}
+
+footer {
+    background: var(--dark);
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.8rem; }
+    section,
+    article,
+    .bio { padding: 25px; }
+}
